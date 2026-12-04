@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>大橋 耕也 (Koya Ohashi)</title>
+  <title>Koya Ohashi — Academic Website</title>
   <meta name="description" content="Personal academic website of Koya Ohashi.">
 
-  <!-- Language: Japanese by default. ?lang=en or a saved choice switches to English before first paint -->
+  <!-- Language: English by default. ?lang=ja or a saved choice switches to Japanese before first paint -->
   <script>
     (function () {
-      var lang = 'ja';
+      var lang = 'en';
       try {
         var q = new URLSearchParams(location.search).get('lang');
         if (q === 'en' || q === 'ja') lang = q;
-        else if (localStorage.getItem('lang') === 'en') lang = 'en';
+        else if (localStorage.getItem('lang') === 'ja') lang = 'ja';
       } catch (e) {}
       document.documentElement.lang = lang;
     })();
@@ -106,9 +106,9 @@
   <main class="main-content">
 
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ja" aria-pressed="true">JP</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">JP</button>
       <span aria-hidden="true">/</span>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
     </div>
 
     <!-- ---- About ---- -->
@@ -365,7 +365,7 @@
     document.querySelector('.sidebar').classList.toggle('open');
   });
 
-  // Language switch (JA default, EN optional)
+  // Language switch (EN default, JA optional)
   (function () {
     var titles = {
       ja: '大橋 耕也 (Koya Ohashi)',
@@ -386,13 +386,13 @@
         try { localStorage.setItem('lang', lang); } catch (e) {}
         try {
           var url = new URL(location.href);
-          if (lang === 'en') url.searchParams.set('lang', 'en');
+          if (lang === 'ja') url.searchParams.set('lang', 'ja');
           else url.searchParams.delete('lang');
           history.replaceState(null, '', url);
         } catch (e) {}
       });
     });
-    apply(document.documentElement.lang === 'en' ? 'en' : 'ja');
+    apply(document.documentElement.lang === 'ja' ? 'ja' : 'en');
   })();
 
   // Work experience: add Japanese period text and tenure duration
