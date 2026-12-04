@@ -19,8 +19,14 @@ html {
   scroll-padding-top: 24px;
 }
 
+/* --- Language switching: show only the active language --- */
+:root[lang="ja"] body [lang="en"],
+:root[lang="en"] body [lang="ja"] {
+  display: none !important;
+}
+
 body {
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Lora', 'Noto Serif JP', Georgia, serif;
   font-size: 16px;
   line-height: 1.75;
   color: #333;
@@ -85,7 +91,7 @@ img {
 }
 
 .sidebar h1 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif JP', Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -93,7 +99,7 @@ img {
   margin-bottom: 2px;
 }
 
-.sidebar .name-kanji {
+.sidebar .name-sub {
   font-size: 1.15rem;
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 12px;
@@ -216,6 +222,7 @@ img {
 
 /* --- Main Content (Scrollable) --- */
 .main-content {
+  position: relative;
   margin-left: 300px;
   flex: 1;
   padding: 48px 56px 48px 56px;
@@ -233,7 +240,7 @@ section + section {
 
 /* --- Section Headings --- */
 section h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif JP', Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: #2E3D50;
@@ -243,7 +250,7 @@ section h2 {
 }
 
 section h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Noto Serif JP', Georgia, serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: #3D3D3D;
@@ -374,6 +381,39 @@ section h3 {
   color: #1D4ED8;
 }
 
+/* --- Language switch (top right of main content) --- */
+.lang-switch {
+  position: absolute;
+  top: 14px;
+  right: 56px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: #C5C3BD;
+}
+
+.lang-switch button {
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  padding: 2px 4px;
+  font: inherit;
+  color: #999;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+
+.lang-switch button:hover {
+  color: #2E3D50;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: #2E3D50;
+  font-weight: 600;
+  border-bottom-color: #2E3D50;
+}
+
 /* --- Mobile hamburger button --- */
 .menu-toggle {
   display: none;
@@ -412,6 +452,11 @@ section h3 {
   .main-content {
     margin-left: 0;
     padding: 64px 20px 40px;
+  }
+
+  .lang-switch {
+    top: 20px;
+    right: 20px;
   }
 }
 

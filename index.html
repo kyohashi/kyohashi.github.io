@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Koya Ohashi — Academic Website</title>
+  <title>大橋 耕也 (Koya Ohashi)</title>
   <meta name="description" content="Personal academic website of Koya Ohashi.">
+
+  <!-- Language: Japanese by default. ?lang=en or a saved choice switches to English before first paint -->
+  <script>
+    (function () {
+      var lang = 'ja';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'ja') lang = q;
+        else if (localStorage.getItem('lang') === 'en') lang = 'en';
+      } catch (e) {}
+      document.documentElement.lang = lang;
+    })();
+  </script>
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H8EZXXZV4R"></script>
@@ -18,7 +31,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,6 +41,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<!--
+  BILINGUAL CONTENT
+  Wrap translatable text in pairs: <span lang="ja">…</span><span lang="en">…</span>
+  (or block elements such as <p lang="ja"> / <p lang="en">).
+  Only the current language is shown. Anything without a lang attribute
+  (e.g. publication citations) is shown in both languages.
+-->
 
 <!-- Mobile menu button -->
 <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
@@ -39,8 +60,8 @@
 
     <a href="/"><img src="assets/images/myicon.jpg" alt="Koya Ohashi" class="sidebar-photo"></a>
 
-    <a href="/" class="sidebar-name-link"><h1>Koya Ohashi</h1></a>
-    <p class="name-kanji">大橋 耕也</p>
+    <a href="/" class="sidebar-name-link"><h1><span lang="ja">大橋 耕也</span><span lang="en">Koya Ohashi</span></h1></a>
+    <p class="name-sub"><span lang="ja">Koya Ohashi</span><span lang="en">大橋 耕也</span></p>
     <div class="social-links">
       <!-- UPDATE: Replace # with your profile URLs -->
       <a href="https://scholar.google.com/citations?user=2ttJOCMAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar ai-lg"></i></a>
@@ -49,8 +70,15 @@
     </div>
 
     <div class="sidebar-interests">
-      <div class="sidebar-interests-label">Interests</div>
-      <ul class="sidebar-interests-list">
+      <div class="sidebar-interests-label"><span lang="ja">研究分野</span><span lang="en">Interests</span></div>
+      <ul class="sidebar-interests-list" lang="ja">
+        <li>統計モデリング</li>
+        <li>ベイズ統計</li>
+        <li>マーケティングサイエンス</li>
+        <li>因果推論</li>
+        <li>時系列解析</li>
+      </ul>
+      <ul class="sidebar-interests-list" lang="en">
         <li>Statistical Modeling</li>
         <li>Bayesian Statistics</li>
         <li>Marketing Science</li>
@@ -61,13 +89,13 @@
 
     <nav class="sidebar-nav">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#affiliations">Affiliations</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#activities">Activities</a></li>
-        <li><a href="#experience">Work Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about"><span lang="ja">プロフィール</span><span lang="en">About</span></a></li>
+        <li><a href="#affiliations"><span lang="ja">所属</span><span lang="en">Affiliations</span></a></li>
+        <li><a href="#publications"><span lang="ja">業績</span><span lang="en">Publications</span></a></li>
+        <li><a href="#activities"><span lang="ja">活動</span><span lang="en">Activities</span></a></li>
+        <li><a href="#experience"><span lang="ja">職歴</span><span lang="en">Work Experience</span></a></li>
+        <li><a href="#education"><span lang="ja">学歴</span><span lang="en">Education</span></a></li>
+        <li><a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span></a></li>
       </ul>
     </nav>
 
@@ -77,21 +105,28 @@
   <!-- ========================== Main Content ============================= -->
   <main class="main-content">
 
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">JP</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+
     <!-- ---- About ---- -->
     <section id="about">
-      <h2>About</h2>
-      <p>I am a Ph.D. student at the University of Tsukuba and a Staff Data Scientist at Indeed. My research focuses on statistical modeling and its applications to marketing science, including causal inference, Bayesian methods, and mathematical optimization. I received my M.S. and B.S. in Statistics from Tokyo Institute of Technology.</p>
+      <h2><span lang="ja">プロフィール</span><span lang="en">About</span></h2>
+      <p lang="ja">Indeed で Staff Data Scientist として働きながら、筑波大学の博士後期課程に在籍しています。研究テーマは統計モデリングとそのマーケティングへの応用で、因果推論やベイズ統計、数理最適化を扱っています。</p>
+      <p lang="en">I am a Ph.D. student at the University of Tsukuba and a Staff Data Scientist at Indeed. My research focuses on statistical modeling and its applications to marketing science, including causal inference, Bayesian methods, and mathematical optimization. I received my M.S. and B.S. in Statistics from Tokyo Institute of Technology.</p>
     </section>
 
     <!-- ---- Affiliations ---- -->
     <section id="affiliations">
-      <h2>Affiliations</h2>
+      <h2><span lang="ja">所属</span><span lang="en">Affiliations</span></h2>
       <ul class="entry-list">
         <!--
           TEMPLATE — Copy this <li> to add a new affiliation:
           <li>
-            <span class="entry-title">[Position Title]</span><br>
-            <span class="entry-org">[Department, Organization]</span><br>
+            <span class="entry-title"><span lang="ja">[役職]</span><span lang="en">[Position Title]</span></span><br>
+            <span class="entry-org"><span lang="ja">[所属]</span><span lang="en">[Department, Organization]</span></span><br>
             <span class="entry-period">YYYY – Present</span>
           </li>
         -->
@@ -100,15 +135,15 @@
           <span class="entry-org">Indeed, Inc.</span>
         </li>
         <li>
-          <span class="entry-title">Ph.D. Student</span><br>
-          <span class="entry-org">University of Tsukuba</span>
+          <span class="entry-title"><span lang="ja">博士後期課程</span><span lang="en">Ph.D. Student</span></span><br>
+          <span class="entry-org"><span lang="ja">筑波大学</span><span lang="en">University of Tsukuba</span></span>
         </li>
       </ul>
     </section>
 
     <!-- ---- Publications ---- -->
     <section id="publications">
-      <h2>Publications</h2>
+      <h2><span lang="ja">業績</span><span lang="en">Publications</span></h2>
 
       <!--
         TEMPLATE — Copy this <li> to add a new publication:
@@ -117,10 +152,10 @@
           <a href="URL" target="_blank" rel="noopener">Paper title.</a>
           Venue, Volume (Year), Pages.
         </li>
-        Note: Wrap "K. Ohashi" in <strong> tags.
+        Note: Wrap "K. Ohashi" in <strong> tags. Citations are shown as-is in both languages.
       -->
 
-      <h3>Refereed Journals and Proceedings</h3>
+      <h3><span lang="ja">査読付き論文</span><span lang="en">Refereed Journals and Proceedings</span></h3>
       <ol class="pub-numbered">
         <li>
           H. Momozu, Y. Uehara, N. Nishimura, <strong>K. Ohashi</strong>, D. Jobson, Y. Li, P. Dinh, N. Sukegawa, and Y. Takano:
@@ -149,7 +184,7 @@
         </li>
       </ol>
 
-      <h3>Domestic Conferences</h3>
+      <h3><span lang="ja">国内学会発表</span><span lang="en">Domestic Conferences</span></h3>
       <ol class="pub-numbered">
         <!--
           TEMPLATE — Copy this <li> to add a new domestic conference entry:
@@ -182,7 +217,7 @@
         </li>
       </ol>
 
-      <h3>Patents</h3>
+      <h3><span lang="ja">特許</span><span lang="en">Patents</span></h3>
       <ol class="pub-numbered">
         <li>
           磯智大, 横山春樹, 近藤昌也, <strong>大橋耕也</strong>:
@@ -194,7 +229,7 @@
 
     <!-- ---- Activities ---- -->
     <section id="activities">
-      <h2>Activities</h2>
+      <h2><span lang="ja">活動</span><span lang="en">Activities</span></h2>
       <ol class="pub-numbered">
         <!--
           TEMPLATE — Copy this <li> to add a new activity:
@@ -224,7 +259,11 @@
 
     <!-- ---- Work Experience ---- -->
     <section id="experience">
-      <h2>Work Experience</h2>
+      <h2><span lang="ja">職歴</span><span lang="en">Work Experience</span></h2>
+      <!--
+        Write periods in English ("Apr 2026 – Present" / "May 2022 – Jun 2023").
+        The script at the bottom adds the Japanese version and the tenure automatically.
+      -->
       <ul class="entry-list">
         <li class="entry-group">
           <span class="entry-org">Indeed, Inc.</span>
@@ -238,7 +277,7 @@
           </div>
         </li>
         <li class="entry-group">
-          <span class="entry-org">Mercari, Inc.</span>
+          <span class="entry-org"><span lang="ja">株式会社メルカリ</span><span lang="en">Mercari, Inc.</span></span>
           <div class="entry-role">
             <span class="entry-title">Senior Data Scientist</span><br>
             <span class="entry-period">Jul 2023 – Mar 2025</span>
@@ -249,14 +288,14 @@
           </div>
         </li>
         <li class="entry-group">
-          <span class="entry-org">Boston Consulting Group</span>
+          <span class="entry-org"><span lang="ja">ボストン コンサルティング グループ</span><span lang="en">Boston Consulting Group</span></span>
           <div class="entry-role">
             <span class="entry-title">Data Scientist</span><br>
             <span class="entry-period">Apr 2021 – Mar 2022</span>
           </div>
         </li>
         <li class="entry-group">
-          <span class="entry-org">KPMG Consulting Co., Ltd.</span>
+          <span class="entry-org"><span lang="ja">KPMGコンサルティング株式会社</span><span lang="en">KPMG Consulting Co., Ltd.</span></span>
           <div class="entry-role">
             <span class="entry-title">Data Scientist</span><br>
             <span class="entry-period">Oct 2020 – Mar 2021</span>
@@ -271,38 +310,37 @@
 
     <!-- ---- Education ---- -->
     <section id="education">
-      <h2>Education</h2>
+      <h2><span lang="ja">学歴</span><span lang="en">Education</span></h2>
       <table class="edu-table">
         <!--
           TEMPLATE — Copy this <tr> to add a new education entry:
           <tr>
-            <td class="edu-period">YYYY – YYYY</td>
+            <td class="edu-period"><span lang="ja">YYYY〜現在</span><span lang="en">YYYY – Present</span></td>
             <td>
-              <strong>Degree, University, Country</strong> in Field.<br>
-              Thesis title: <em>Title here.</em><br>
-              Advisor: Name.
+              <div lang="ja"><strong>大学名</strong> 課程（分野）<br>指導教員：氏名</div>
+              <div lang="en"><strong>Degree, University, Country</strong> in Field.<br>Advisor: Name.</div>
             </td>
           </tr>
         -->
         <tr>
-          <td class="edu-period">2025 – Present</td>
+          <td class="edu-period"><span lang="ja">2025〜現在</span><span lang="en">2025 – Present</span></td>
           <td>
-            <strong>Ph.D., University of Tsukuba, Japan</strong> in Applied Statistics.<br>
-            Advisor: Tadahiko Sato.
+            <div lang="ja"><strong>筑波大学</strong> 博士後期課程（応用統計学）<br>指導教員：佐藤忠彦</div>
+            <div lang="en"><strong>Ph.D., University of Tsukuba, Japan</strong> in Applied Statistics.<br>Advisor: Tadahiko Sato.</div>
           </td>
         </tr>
         <tr>
-          <td class="edu-period">2017 – 2019</td>
+          <td class="edu-period"><span lang="ja">2017〜2019</span><span lang="en">2017 – 2019</span></td>
           <td>
-            <strong>M.S., Tokyo Institute of Technology, Japan</strong> in Statistics.<br>
-            Advisor: Sumio Watanabe.
+            <div lang="ja"><strong>東京工業大学</strong> 修士課程（統計学）<br>指導教員：渡辺澄夫</div>
+            <div lang="en"><strong>M.S., Tokyo Institute of Technology, Japan</strong> in Statistics.<br>Advisor: Sumio Watanabe.</div>
           </td>
         </tr>
         <tr>
-          <td class="edu-period">2013 – 2017</td>
+          <td class="edu-period"><span lang="ja">2013〜2017</span><span lang="en">2013 – 2017</span></td>
           <td>
-            <strong>B.S., Tokyo Institute of Technology, Japan</strong> in Machine Learning.<br>
-            Advisor: Taiji Suzuki.
+            <div lang="ja"><strong>東京工業大学</strong> 学士課程（機械学習）<br>指導教員：鈴木大慈</div>
+            <div lang="en"><strong>B.S., Tokyo Institute of Technology, Japan</strong> in Machine Learning.<br>Advisor: Taiji Suzuki.</div>
           </td>
         </tr>
       </table>
@@ -310,46 +348,91 @@
 
     <!-- ---- Contact ---- -->
     <section id="contact">
-      <h2>Contact</h2>
+      <h2><span lang="ja">連絡先</span><span lang="en">Contact</span></h2>
       <dl class="contact-info">
         <dt>Email:</dt>
         <dd>s2540404 [at] u.tsukuba.ac.jp</dd>
         <dt>LinkedIn:</dt>
-        <dd>Feel free to send me a DM on <a href="https://www.linkedin.com/in/koya-ohashi-7a78a6176/" target="_blank" rel="noopener">LinkedIn</a></dd>
+        <dd>
+          <span lang="ja"><a href="https://www.linkedin.com/in/koya-ohashi-7a78a6176/" target="_blank" rel="noopener">LinkedIn</a> の DM でもご連絡いただけます。</span>
+          <span lang="en">Feel free to send me a DM on <a href="https://www.linkedin.com/in/koya-ohashi-7a78a6176/" target="_blank" rel="noopener">LinkedIn</a></span>
+        </dd>
       </dl>
     </section>
 
   </main>
 </div>
 
-<!-- Mobile menu toggle script -->
 <script>
+  // Mobile menu toggle
   document.querySelector('.menu-toggle').addEventListener('click', function () {
     document.querySelector('.sidebar').classList.toggle('open');
   });
 
-  // Calculate and display tenure duration for work experience entries
+  // Language switch (JA default, EN optional)
+  (function () {
+    var titles = {
+      ja: '大橋 耕也 (Koya Ohashi)',
+      en: 'Koya Ohashi — Academic Website'
+    };
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-set-lang');
+        apply(lang);
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try {
+          var url = new URL(location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      });
+    });
+    apply(document.documentElement.lang === 'en' ? 'en' : 'ja');
+  })();
+
+  // Work experience: add Japanese period text and tenure duration
   (function () {
     var months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
     document.querySelectorAll('#experience .entry-period').forEach(function (el) {
       var text = el.textContent.trim();
       var m = text.match(/^(\w{3})\s+(\d{4})\s*[–\-]\s*(\w+)\s*(\d{4})?$/);
       if (!m) return;
-      var sy = parseInt(m[2]), sm = months[m[1]], ey, em;
-      if (m[3] === 'Present') {
+      var sy = parseInt(m[2], 10), sm = months[m[1]], ey, em;
+      var present = m[3] === 'Present';
+      if (present) {
         var now = new Date(); ey = now.getFullYear(); em = now.getMonth();
       } else {
-        ey = parseInt(m[4]); em = months[m[3]];
+        ey = parseInt(m[4], 10); em = months[m[3]];
       }
       var total = (ey - sy) * 12 + (em - sm) + 1;
       if (total < 1) total = 1;
       var y = Math.floor(total / 12), mo = total % 12;
-      var dur = '';
-      if (y > 0) dur += y + ' yr' + (y > 1 ? 's' : '');
-      if (y > 0 && mo > 0) dur += ' ';
-      if (mo > 0) dur += mo + ' mo' + (mo > 1 ? 's' : '');
-      if (!dur) dur = '< 1 mo';
-      el.textContent = text + ' (' + dur + ')';
+
+      var durEn = [];
+      if (y > 0) durEn.push(y + ' yr' + (y > 1 ? 's' : ''));
+      if (mo > 0) durEn.push(mo + ' mo' + (mo > 1 ? 's' : ''));
+      var durJa = (y > 0 ? y + '年' : '') + (mo > 0 ? mo + 'ヶ月' : '');
+
+      var ja = sy + '年' + (sm + 1) + '月〜' + (present ? '現在' : ey + '年' + (em + 1) + '月');
+
+      var jaSpan = document.createElement('span');
+      jaSpan.lang = 'ja';
+      jaSpan.textContent = ja + '（' + durJa + '）';
+      var enSpan = document.createElement('span');
+      enSpan.lang = 'en';
+      enSpan.textContent = text + ' (' + durEn.join(' ') + ')';
+      el.textContent = '';
+      el.appendChild(jaSpan);
+      el.appendChild(enSpan);
     });
   })();
 </script>
